@@ -16,6 +16,9 @@
             </a>
             <nav aria-label="Hoofdnavigatie">
                 <a class="nav-link" href="./" <?= $view === 'overview' ? 'aria-current="page"' : '' ?>>Agenda</a>
+                <a class="button button-small" href="?pagina=toevoegen" <?= $view === 'form' ? 'aria-current="page"' : '' ?>>
+                    <span aria-hidden="true">+</span> Evenement plaatsen
+                </a>
             </nav>
         </div>
     </header>

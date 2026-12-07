@@ -1,7 +1,11 @@
 <section class="hero" aria-labelledby="page-title">
     <h1 id="page-title">Wat is er te doen<br class="desktop-break"> in de buurt?</h1>
-    <p>Ontdek lokale evenementen bij jou in de buurt.</p>
+    <p>Ontdek lokale evenementen en deel wat er speelt bij jou in de buurt.</p>
 </section>
+
+<?php if ($data['notice']): ?>
+    <p class="notice" role="status">Je evenement staat in de agenda.</p>
+<?php endif; ?>
 
 <section class="agenda" aria-labelledby="agenda-title">
     <div class="section-title">
@@ -12,7 +16,8 @@
     <?php if ($data['events'] === []): ?>
         <div class="empty-state">
             <h3>De agenda is nog leeg</h3>
-            <p>Zodra er evenementen zijn, verschijnen ze hier.</p>
+            <p>Organiseer je iets in de buurt? Voeg het eerste evenement toe.</p>
+            <a class="button" href="?pagina=toevoegen">Een evenement plaatsen</a>
         </div>
     <?php else: ?>
         <div class="event-grid">

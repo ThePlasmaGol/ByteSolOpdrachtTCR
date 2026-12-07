@@ -13,13 +13,13 @@ header('Content-Security-Policy: default-src \'none\'; style-src \'self\'; form-
 $page = $_GET['pagina'] ?? 'overzicht';
 $method = $_SERVER['REQUEST_METHOD'];
 
-if (!in_array($page, ['overzicht'], true)) {
+if (!in_array($page, ['overzicht', 'toevoegen'], true)) {
     render('message', ['title' => 'Pagina niet gevonden'], 404);
     return;
 }
 
-if ($method !== 'GET' && $method !== 'HEAD') {
-    header('Allow: GET, HEAD');
+if ($method !== 'GET' && $method !== 'HEAD' && !($method === 'POST' && $page === 'toevoegen')) {
+    header('Allow: ' . ($page === 'toevoegen' ? 'GET, HEAD, POST' : 'GET, HEAD'));
     render('message', ['title' => 'Deze actie is niet beschikbaar'], 405);
     return;
 }
@@ -29,7 +29,49 @@ try {
 
     switch ($page) {
         case 'overzicht':
-            render('overview', ['title' => 'Evenementen in de buurt', 'events' => $events->all()]);
+            startSession();
+            $notice = $_SESSION['event_added'] ?? false;
+            unset($_SESSION['event_added']);
+            session_write_close();
+            render('overview', ['title' => 'Evenementen in de buurt', 'events' => $events->all(), 'notice' => $notice]);
+            break;
+
+        case 'toevoegen':
+            startSession();
+            $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+            $token = $_SESSION['csrf'];
+            $form = new EventForm();
+            $values = $form->values($_POST);
+            $errors = [];
+            $formError = null;
+            $status = 200;
+
+            if ($method === 'POST') {
+                $submittedToken = $_POST['csrf'] ?? '';
+                if (!is_string($submittedToken) || !hash_equals($token, $submittedToken)) {
+                    $formError = 'Je sessie is verlopen. Verstuur het formulier opnieuw.';
+                    $status = 403;
+                } else {
+                    $errors = $form->errors($values);
+                    $status = 422;
+                    if ($errors === []) {
+                        $events->add($values);
+                        $_SESSION['event_added'] = true;
+                        session_write_close();
+                        header('Location: ./', true, 303);
+                        return;
+                    }
+                }
+            }
+
+            session_write_close();
+            render('form', [
+                'title' => 'Evenement plaatsen',
+                'values' => $values,
+                'errors' => $errors,
+                'formError' => $formError,
+                'token' => $token,
+            ], $status);
             break;
     }
 } catch (RuntimeException $error) {
