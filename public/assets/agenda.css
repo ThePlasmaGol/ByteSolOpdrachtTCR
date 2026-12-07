@@ -87,6 +87,31 @@ textarea { resize: vertical; }
     .header-inner { flex-wrap: wrap; gap: .75rem; }
     nav { justify-content: space-between; width: 100%; }
     .desktop-break { display: none; }
+    .event-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "title date"
+            "location location"
+            "summary summary"
+            "action action";
+        align-items: start;
+        gap: .45rem .7rem;
+        padding: 1rem;
+    }
+    .event-card h3 { grid-area: title; font-size: 1.18rem; }
+    .event-card .date-tile {
+        grid-area: date;
+        display: flex;
+        gap: .25rem;
+        min-width: 0;
+        padding: .3rem .45rem;
+    }
+    .date-tile strong { font-size: .88rem; }
+    .date-tile span { font-size: .74rem; }
+    .event-card .location { grid-area: location; }
+    .event-card .summary { grid-area: summary; }
+    .event-card .card-action { grid-area: action; padding-top: .2rem; }
     .event-facts { grid-template-columns: 1fr; }
     .footer-inner { flex-wrap: wrap; gap: .3rem 1rem; }
 }
