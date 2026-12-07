@@ -18,7 +18,7 @@
         </div>
     <?php endif; ?>
 
-    <form method="post" action="?pagina=toevoegen">
+    <form class="event-form" method="post" action="?pagina=toevoegen">
         <input type="hidden" name="csrf" value="<?= escape($data['token']) ?>">
         <?php foreach (EventForm::FIELDS as $field => $rules): ?>
             <?php
@@ -26,8 +26,9 @@
             $value = escape($data['values'][$field]);
             $error = $data['errors'][$field] ?? null;
             $errorAttributes = $error ? ' aria-invalid="true" aria-describedby="' . $id . '-error"' : '';
+            $fieldClass = in_array($field, ['event_date', 'location'], true) ? 'field field-half' : 'field';
             ?>
-            <div class="field">
+            <div class="<?= $fieldClass ?>">
                 <label for="<?= $id ?>"><?= escape($rules['label']) ?></label>
                 <?php if ($field === 'description'): ?>
                     <textarea id="<?= $id ?>" name="<?= $id ?>" rows="5" maxlength="<?= $rules['limit'] ?>" required<?= $errorAttributes ?>><?= $value ?></textarea>

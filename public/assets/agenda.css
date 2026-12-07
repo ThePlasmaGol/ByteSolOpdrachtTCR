@@ -69,8 +69,10 @@ nav { display: flex; gap: clamp(.85rem, 3vw, 2rem); align-items: center; }
 .event-facts dt { font-weight: 750; }
 .event-facts dd { margin: .2rem 0 0; }
 .description { margin-top: .65rem; white-space: pre-wrap; }
-form { margin-top: 1.35rem; }
-.field { display: grid; gap: .3rem; margin-bottom: 1rem; }
+.event-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.35rem; }
+.event-form .field { grid-column: 1 / -1; display: grid; gap: .3rem; align-content: start; }
+.event-form .field-half { grid-column: auto; }
+.event-form button { grid-column: 1 / -1; justify-self: start; }
 label { font-weight: 700; }
 input, textarea { width: 100%; min-width: 0; padding: .65rem .75rem; border: 1px solid #7d9183; border-radius: .4rem; background: white; color: var(--ink); font: inherit; }
 textarea { resize: vertical; }
@@ -113,5 +115,6 @@ textarea { resize: vertical; }
     .event-card .summary { grid-area: summary; }
     .event-card .card-action { grid-area: action; padding-top: .2rem; }
     .event-facts { grid-template-columns: 1fr; }
+    .event-form { grid-template-columns: 1fr; }
     .footer-inner { flex-wrap: wrap; gap: .3rem 1rem; }
 }
