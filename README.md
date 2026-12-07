@@ -36,11 +36,6 @@ Met `& 'C:/xampp/php/php.exe' -d extension=pdo_sqlite scripts/seed.php` voeg je 
 | `public/assets/agenda.css` | Vormgeving voor desktop en mobiel |
 | `database/schema.sql` | Tabel, beperkingen en datumindex |
 
-## Examen
+## Referentieproject
 
-- [Examenverslag](docs/examenverslag.md) met sprintplanning, acceptatiecriteria, Definition of Done, voorbereid Kanbanbord en invulvelden voor eigen bewijs.
-- [Ontwerpdocument](docs/ontwerp.md) met sitemap, desktop- en mobiele wireframes, ERD en flowchart.
-- [Testplan en rapport](docs/testplan.md) met fictieve testdata, verwachte resultaten en invulvelden voor je eigen uitvoering.
-- [Conceptpresentatie](docs/presentatie.html) met aanwijzingen voor de demo en video. Open het HTML-bestand in je browser. Met Afdrukken kun je een PDF-export maken.
-
-De app, voorbeelddata en voorbereidende stukken zijn referentiemateriaal. De Git-geschiedenis met `referentie/`-branches is achteraf per user story opgebouwd door Codex en laat zien hoe je de wijzigingen kunt ordenen. Leg je eigen werk tijdens de examensprint vast in eigen branches en kleine commits. Voor B1-K2 vul je de notities en reflectie op basis van werkelijke gebeurtenissen in en neem je de video zelf op.
+De app en voorbeelddata dienen als referentie. Codex heeft de Git-geschiedenis in de `referentie/`-branches achteraf per user story opgebouwd. Het invulbare Word-examenverslag wordt lokaal bijgehouden in de map `bewijs`, die buiten Git valt.
