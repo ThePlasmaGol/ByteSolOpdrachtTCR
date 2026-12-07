@@ -11,9 +11,24 @@ if (PHP_SAPI !== 'cli') {
 
 $database = openDatabase();
 $examples = [
-    ['Buurtmarkt op het plein', '2026-12-12', 'Marktplein', 'Snuffel langs kraampjes met tweedehands boeken, planten en lokaal gemaakte spullen.'],
-    ['Winterwandeling langs de kade', '2026-12-17', 'Startpunt bij de stadsbrug', 'Loop mee langs de verlichte kade. De wandeling duurt ongeveer een uur.'],
-    ['Reparatiecafé', '2026-12-19', 'Buurthuis De Schakel', 'Neem een kapot apparaat of kledingstuk mee. Samen kijken we of het te repareren is.'],
+    [
+        'Buurtmarkt op het plein',
+        '2026-12-12',
+        'Marktplein',
+        'Snuffel tussen tweedehands boeken, planten en lokale producten. Op het plein staan buurtbewoners met kraampjes. Loop binnen tussen 10.00 en 14.00 uur.',
+    ],
+    [
+        'Winterwandeling',
+        '2026-12-17',
+        'Stadsbrug',
+        'Wandel met buurtgenoten een uur langs de verlichte kade.',
+    ],
+    [
+        'Reparatiecafé',
+        '2026-12-19',
+        'Buurthuis De Schakel',
+        'Neem iets kapots mee en probeer het samen te repareren.',
+    ],
 ];
 
 $database->exec('BEGIN IMMEDIATE');
