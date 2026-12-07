@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/EventRepository.php';
+require_once __DIR__ . '/EventForm.php';
 
 function databasePath(): string
 {
@@ -13,6 +14,24 @@ function ensureDirectory(string $directory): void
 {
     if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
         throw new RuntimeException('De opslagmap is niet schrijfbaar.');
+    }
+}
+
+function startSession(): void
+{
+    $directory = dirname(databasePath()) . '/sessions';
+    ensureDirectory($directory);
+
+    $started = session_start([
+        'save_path' => $directory,
+        'use_strict_mode' => 1,
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Lax',
+        'cookie_secure' => ($_SERVER['HTTPS'] ?? 'off') === 'on',
+    ]);
+
+    if (!$started) {
+        throw new RuntimeException('De sessie kon niet worden gestart.');
     }
 }
 

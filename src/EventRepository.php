@@ -15,4 +15,12 @@ final class EventRepository
             ->fetchAll();
     }
 
+    public function add(array $event): void
+    {
+        $query = $this->database->prepare(
+            'INSERT INTO events (title, event_date, location, description)
+             VALUES (:title, :event_date, :location, :description)'
+        );
+        $query->execute($event);
+    }
 }
