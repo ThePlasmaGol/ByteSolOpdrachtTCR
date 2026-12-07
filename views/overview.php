@@ -27,9 +27,10 @@
                         <strong><?= escape(formatEventDate($event['event_date'], 'd')) ?></strong>
                         <span><?= escape(formatEventDate($event['event_date'], 'MMM yyyy')) ?></span>
                     </time>
-                    <h3><?= escape($event['title']) ?></h3>
+                    <h3><a href="?pagina=evenement&amp;id=<?= escape($event['id']) ?>"><?= escape($event['title']) ?></a></h3>
                     <p class="location"><?= escape($event['location']) ?></p>
                     <p class="summary"><?= escape(mb_strimwidth($event['description'], 0, 155, '…', 'UTF-8')) ?></p>
+                    <span class="card-action" aria-hidden="true">Bekijk evenement <span>↗</span></span>
                 </article>
             <?php endforeach; ?>
         </div>

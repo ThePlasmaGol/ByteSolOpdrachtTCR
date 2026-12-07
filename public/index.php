@@ -13,7 +13,7 @@ header('Content-Security-Policy: default-src \'none\'; style-src \'self\'; form-
 $page = $_GET['pagina'] ?? 'overzicht';
 $method = $_SERVER['REQUEST_METHOD'];
 
-if (!in_array($page, ['overzicht', 'toevoegen'], true)) {
+if (!in_array($page, ['overzicht', 'evenement', 'toevoegen'], true)) {
     render('message', ['title' => 'Pagina niet gevonden'], 404);
     return;
 }
@@ -34,6 +34,16 @@ try {
             unset($_SESSION['event_added']);
             session_write_close();
             render('overview', ['title' => 'Evenementen in de buurt', 'events' => $events->all(), 'notice' => $notice]);
+            break;
+
+        case 'evenement':
+            $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $event = $id ? $events->find($id) : null;
+            if ($event === null) {
+                render('message', ['title' => 'Evenement niet gevonden'], 404);
+                break;
+            }
+            render('detail', ['title' => $event['title'], 'event' => $event]);
             break;
 
         case 'toevoegen':

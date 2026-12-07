@@ -15,6 +15,15 @@ final class EventRepository
             ->fetchAll();
     }
 
+    public function find(int $id): ?array
+    {
+        $query = $this->database->prepare('SELECT * FROM events WHERE id = :id');
+        $query->bindValue(':id', $id, PDO::PARAM_INT);
+        $query->execute();
+
+        return $query->fetch() ?: null;
+    }
+
     public function add(array $event): void
     {
         $query = $this->database->prepare(
