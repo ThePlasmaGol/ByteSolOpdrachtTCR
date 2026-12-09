@@ -1,0 +1,10 @@
+{
+    "name": "buurtagenda-tests",
+    "private": true,
+    "scripts": {
+        "test": "node agenda.cjs"
+    },
+    "devDependencies": {
+        "playwright": "1.62.1"
+    }
+}
