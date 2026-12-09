@@ -16,6 +16,14 @@
             </a>
             <nav aria-label="Hoofdnavigatie">
                 <a class="nav-link" href="./" <?= $view === 'overview' ? 'aria-current="page"' : '' ?>>Agenda</a>
+                <?php if (!empty($data['viewer'])): ?>
+                    <form class="nav-form" method="post" action="?pagina=uitloggen">
+                        <input type="hidden" name="csrf" value="<?= escape($data['token']) ?>">
+                        <button class="nav-link" type="submit">Uitloggen</button>
+                    </form>
+                <?php else: ?>
+                    <a class="nav-link" href="?pagina=inloggen" <?= $view === 'login' ? 'aria-current="page"' : '' ?>>Inloggen</a>
+                <?php endif; ?>
                 <a class="button button-small" href="?pagina=toevoegen" <?= $view === 'form' ? 'aria-current="page"' : '' ?>>
                     <span aria-hidden="true">+</span> Evenement plaatsen
                 </a>

@@ -32,6 +32,7 @@ main { flex: 1; padding-block: 2.4rem 4rem; }
 nav { display: flex; gap: clamp(.85rem, 3vw, 2rem); align-items: center; }
 .nav-link { font-weight: 650; text-underline-offset: .3rem; text-decoration-color: transparent; }
 .nav-link:hover, .nav-link[aria-current] { text-decoration-color: currentColor; }
+.nav-form button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
 .button { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--forest); padding: .68rem 1rem; border-radius: .55rem; background: var(--lime); color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .button:hover { background: #e7ffad; }
 .button-small { padding: .5rem .85rem; font-size: .92rem; }
@@ -87,7 +88,7 @@ textarea { resize: vertical; }
     .frame { width: calc(100% - 2rem); }
     main { padding-block-start: 1.1rem; }
     .header-inner { flex-wrap: wrap; gap: .75rem; }
-    nav { justify-content: space-between; width: 100%; }
+    nav { justify-content: space-between; flex-wrap: wrap; width: 100%; }
     .desktop-break { display: none; }
     .event-card {
         display: grid;

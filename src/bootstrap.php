@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/EventRepository.php';
 require_once __DIR__ . '/EventForm.php';
+require_once __DIR__ . '/AccountRepository.php';
 
 function databasePath(): string
 {
@@ -25,6 +26,7 @@ function startSession(): void
     $started = session_start([
         'save_path' => $directory,
         'use_strict_mode' => 1,
+        'use_only_cookies' => 1,
         'cookie_httponly' => true,
         'cookie_samesite' => 'Lax',
         'cookie_secure' => ($_SERVER['HTTPS'] ?? 'off') === 'on',
@@ -33,6 +35,11 @@ function startSession(): void
     if (!$started) {
         throw new RuntimeException('De sessie kon niet worden gestart.');
     }
+}
+
+function csrfMatches(mixed $submittedToken): bool
+{
+    return is_string($submittedToken) && hash_equals($_SESSION['csrf'], $submittedToken);
 }
 
 function openDatabase(): PDO

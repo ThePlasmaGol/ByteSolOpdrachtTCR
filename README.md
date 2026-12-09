@@ -12,6 +12,22 @@ Open deze map in VS Code en start vanuit de projectmap. Op deze computer is PHP 
 
 Open [Buurtagenda](http://127.0.0.1:8000/). Stop de lokale server met Ctrl+C. Op een andere computer zijn PHP 8.1 of hoger, SQLite 3.37 of hoger en de PHP-modules `pdo_sqlite`, `mbstring` en `intl` nodig. Als PDO SQLite al geladen is, kun je `-d extension=pdo_sqlite` weglaten.
 
+## Accounts en rollen
+
+Iedereen kan de agenda en details bekijken. Een lid kan evenementen plaatsen. Een beheerder kan ook evenementen verwijderen. De server controleert de rol en het sessietoken bij acties die gegevens wijzigen. In SQLite staat alleen de wachtwoordhash.
+
+Maak vanuit de projectmap een lokaal beheeraccount aan. Herhaal het commando met een andere gebruikersnaam en `member` voor een lid. Kies zelf een wachtwoord van 12 tot 72 bytes. Gebruik dezelfde database als de PHP-server.
+
+```powershell
+$agendaPassword = Read-Host 'Wachtwoord voor de agenda' -AsSecureString
+try {
+    [System.Net.NetworkCredential]::new('', $agendaPassword).Password |
+        & 'C:/xampp/php/php.exe' -d extension=pdo_sqlite scripts/create-account.php beheerder admin
+} finally {
+    Remove-Variable agendaPassword
+}
+```
+
 ## Database
 
 In het ERD is `event_date` een DATE. SQLite STRICT gebruikt hiervoor `TEXT` in het formaat `JJJJ-MM-DD`. PHP controleert of de kalenderdatum bestaat. Het SQLite-schema controleert dat ook bij rechtstreeks invoegen of wijzigen.
