@@ -19,6 +19,7 @@ $allowed = [
     'toevoegen' => ['GET', 'HEAD', 'POST'],
     'inloggen' => ['GET', 'HEAD', 'POST'],
     'uitloggen' => ['POST'],
+    'verwijderen' => ['GET', 'HEAD', 'POST'],
 ];
 
 if (!is_string($page) || !isset($allowed[$page])) {
@@ -96,8 +97,8 @@ try {
             break;
 
         case 'overzicht':
-            $notice = $_SESSION['event_added'] ?? false;
-            unset($_SESSION['event_added']);
+            $notice = $_SESSION['notice'] ?? '';
+            unset($_SESSION['notice']);
             session_write_close();
             render('overview', ['title' => 'Evenementen in de buurt', 'events' => $events->all(), 'notice' => $notice, 'viewer' => $viewer, 'token' => $token]);
             break;
@@ -110,6 +111,30 @@ try {
                 break;
             }
             render('detail', ['title' => $event['title'], 'event' => $event, 'viewer' => $viewer, 'token' => $token]);
+            break;
+
+        case 'verwijderen':
+            $navigation = ['viewer' => $viewer, 'token' => $token];
+            if (($viewer['role'] ?? null) !== 'admin') {
+                render('message', ['title' => 'Alleen beheerders kunnen evenementen verwijderen'] + $navigation, 403);
+                break;
+            }
+            if ($method === 'POST' && !csrfMatches($_POST['csrf'] ?? null)) {
+                render('message', ['title' => 'Sessie verlopen'] + $navigation, 403);
+                break;
+            }
+            $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($method === 'POST' && $id && $events->delete($id)) {
+                $_SESSION['notice'] = 'Het evenement is verwijderd uit de agenda.';
+                header('Location: ./', true, 303);
+                break;
+            }
+            $event = $method !== 'POST' && $id ? $events->find($id) : null;
+            if ($event === null) {
+                render('message', ['title' => 'Evenement niet gevonden'] + $navigation, 404);
+                break;
+            }
+            render('delete', ['title' => 'Evenement verwijderen', 'event' => $event] + $navigation);
             break;
 
         case 'toevoegen':
@@ -136,7 +161,7 @@ try {
                     $status = 422;
                     if ($errors === []) {
                         $events->add($values);
-                        $_SESSION['event_added'] = true;
+                        $_SESSION['notice'] = 'Je evenement staat in de agenda.';
                         session_write_close();
                         header('Location: ./', true, 303);
                         return;

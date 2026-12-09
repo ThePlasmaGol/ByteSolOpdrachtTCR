@@ -14,4 +14,9 @@
     </dl>
     <h2>Over het evenement</h2>
     <p class="description"><?= escape($event['description']) ?></p>
+    <?php if (($data['viewer']['role'] ?? null) === 'admin'): ?>
+        <div class="detail-actions">
+            <a class="button button-danger" href="?pagina=verwijderen&amp;id=<?= escape($event['id']) ?>">Evenement verwijderen</a>
+        </div>
+    <?php endif; ?>
 </article>
