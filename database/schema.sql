@@ -7,3 +7,21 @@ CREATE TABLE IF NOT EXISTS events (
 ) STRICT;
 
 CREATE INDEX IF NOT EXISTS events_date_idx ON events (event_date, id);
+
+-- Logisch ERD-type DATE. SQLite STRICT bewaart de ISO-datum als TEXT.
+-- De triggers gelden ook voor databases met een bestaande events-tabel.
+CREATE TRIGGER IF NOT EXISTS events_valid_date_insert
+BEFORE INSERT ON events
+WHEN substr(NEW.event_date, 1, 4) = '0000'
+     OR date(NEW.event_date, '+0 days') IS NOT NEW.event_date
+BEGIN
+    SELECT RAISE(ABORT, 'Ongeldige evenementdatum');
+END;
+
+CREATE TRIGGER IF NOT EXISTS events_valid_date_update
+BEFORE UPDATE OF event_date ON events
+WHEN substr(NEW.event_date, 1, 4) = '0000'
+     OR date(NEW.event_date, '+0 days') IS NOT NEW.event_date
+BEGIN
+    SELECT RAISE(ABORT, 'Ongeldige evenementdatum');
+END;

@@ -14,6 +14,8 @@ Open [Buurtagenda](http://127.0.0.1:8000/). Stop de lokale server met Ctrl+C. Op
 
 ## Database
 
+In het ERD is `event_date` een DATE. SQLite STRICT gebruikt hiervoor `TEXT` in het formaat `JJJJ-MM-DD`. PHP controleert of de kalenderdatum bestaat. Het SQLite-schema controleert dat ook bij rechtstreeks invoegen of wijzigen.
+
 Standaard opent de app `data/events.sqlite`. Bij afwezigheid maakt PHP het bestand en het schema uit `database/schema.sql` automatisch aan. SQLite draait in PHP, dus er is geen aparte databaseserver nodig. Gebruik `public` als documentroot zodat SQLite en de sessiebestanden buiten het webbereik blijven.
 
 Wil je testen met een lege database, gebruik dan een nieuw pad. Hergebruik het pad als je wilt controleren dat je gegevens een herstart overleven.
@@ -24,6 +26,24 @@ $env:AGENDA_DB_PATH = Join-Path (Get-Location) 'data/test/events.sqlite'
 ```
 
 Met `& 'C:/xampp/php/php.exe' -d extension=pdo_sqlite scripts/seed.php` voeg je desgewenst drie voorbeelden toe aan de gekozen lege database. Als je weer naar de standaarddatabase wilt, stop je de server en voer je `Remove-Item Env:AGENDA_DB_PATH` uit.
+
+## Publicatieproces
+
+```mermaid
+flowchart TD
+    A([Open de agenda]) --> B[Kies Evenement plaatsen]
+    B --> C{Ingelogd?}
+    C -- Nee --> D[Log in]
+    D --> E[Open het formulier]
+    C -- Ja --> E
+    E --> F[Vul vier verplichte velden in]
+    F --> G[Verstuur het formulier]
+    G --> H{Is de invoer geldig?}
+    H -- Nee --> I[Toon foutmeldingen en behoud de invoer]
+    I --> F
+    H -- Ja --> J[Sla het evenement op in SQLite]
+    J --> K([Toon de agenda met bevestiging])
+```
 
 ## Projectbestanden
 
