@@ -72,6 +72,21 @@ flowchart TD
 | `public/assets/agenda.css` | Vormgeving voor desktop en mobiel |
 | `database/schema.sql` | Tabel, beperkingen en datumindex |
 
+## Donderdagtests opnieuw uitvoeren
+
+De Playwright-controle voert T01–T09 uit, inclusief de toetsenbordroute op 1100 en 390 pixels. De controle gebruikt een tijdelijke database met fictieve evenementen en tijdelijke gebruikers. Screenshots verschijnen in `data/testbewijs`.
+
+Gebruik Node.js 22 of hoger en PHP met de modules uit de opstartinstructies. Voer dit vanuit de projectmap uit in PowerShell:
+
+```powershell
+npm --prefix tests install
+npm --prefix tests exec -- playwright install chromium
+$env:AGENDA_PHP = 'C:/xampp/php/php.exe'
+npm --prefix tests test
+```
+
+Laat `AGENDA_PHP` weg als `php` beschikbaar is via je PATH. Gebruik `AGENDA_CHROME` met het pad naar een geïnstalleerde Chrome-browser als je die wilt gebruiken. Met `AGENDA_TEST_EVIDENCE` kies je een andere map voor de screenshots.
+
 ## Referentieproject
 
 De app en voorbeelddata dienen als referentie. Codex heeft de Git-geschiedenis in de `referentie/`-branches achteraf per user story opgebouwd. Het invulbare Word-examenverslag wordt lokaal bijgehouden in de map `bewijs`, die buiten Git valt.
