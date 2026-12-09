@@ -32,4 +32,12 @@ final class EventRepository
         );
         $query->execute($event);
     }
+
+    public function delete(int $id): bool
+    {
+        $query = $this->database->prepare('DELETE FROM events WHERE id = :id');
+        $query->bindValue(':id', $id, PDO::PARAM_INT);
+        $query->execute();
+        return $query->rowCount() === 1;
+    }
 }

@@ -4,7 +4,7 @@
 </section>
 
 <?php if ($data['notice']): ?>
-    <p class="notice" role="status">Je evenement staat in de agenda.</p>
+    <p class="notice" role="status"><?= escape($data['notice']) ?></p>
 <?php endif; ?>
 
 <section class="agenda" aria-labelledby="agenda-title">
